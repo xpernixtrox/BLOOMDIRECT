@@ -1,0 +1,11 @@
+<%@ page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
+<div class="dashboard-layout"><aside class="sidebar"><a class="brand" href="/farmer/inventory">BloomDirect</a><a href="/farmer/inventory"><i class="bi bi-grid"></i> Inventory</a><a class="active" href="/farmer/flower/add"><i class="bi bi-plus-circle"></i> Add flower</a><a href="/farmer/orders"><i class="bi bi-receipt"></i> Orders</a><a href="/farmer/logout"><i class="bi bi-box-arrow-right"></i> Sign out</a></aside>
+<section class="dashboard-main"><div class="dash-top"><div><div class="eyebrow">Your farm catalogue</div><h2>Add a flower listing</h2></div><a class="btn-soft" href="/farmer/inventory">← Back to inventory</a></div>
+<div class="form-card" style="max-width:850px;margin:0"><form method="post" action="/farmer/flower/save">
+<div class="row"><div class="col-md-6 mb-3"><label class="form-label">Flower name</label><input class="form-control" name="name" required maxlength="120" placeholder="e.g. Pink Rose"></div><div class="col-md-6 mb-3"><label class="form-label">Category</label><select class="form-select" name="category" required><option value="">Choose category</option><option>Roses</option><option>Seasonal</option><option>Jasmine</option><option>Marigold</option><option>Other</option></select></div>
+<div class="col-md-6 mb-3"><label class="form-label">Price (₹)</label><input class="form-control" type="number" step="0.01" min="0.01" name="price" required></div><div class="col-md-6 mb-3"><label class="form-label">Available stock</label><input class="form-control" type="number" min="0" name="stock" required></div>
+<div class="col-12 mb-3"><label class="form-label">Main flower image URL</label><input class="form-control" name="imageUrl" placeholder="https://..."></div>
+<div class="col-12 mb-3"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="4" maxlength="1000" placeholder="Describe freshness, variety and details..."></textarea></div></div>
+<button class="btn-primary-custom">Publish listing <i class="bi bi-arrow-up-right"></i></button></form></div></section></div>
+<%@ include file="/WEB-INF/views/common/footer.jsp" %>
